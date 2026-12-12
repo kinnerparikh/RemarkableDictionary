@@ -1,0 +1,150 @@
+; Offline English dictionary button for xochitl 3.29.1.0 (readable qmldiff template).
+;
+; Build:  node tools/build-qmd.js        (writes original/dictionaryOffline.qmd and 3.29.1.0/dictionaryEnglish.qmd)
+; Check:  node tools/build-qmd.js --check
+;
+; Rules (enforced by tools/build-qmd.js):
+; - Lines starting with ";" before AFFECT and full-line "//" comments inside INSERT are stripped.
+;   No trailing or block comments (qmldiff re-emits comments as block comments).
+; - Wrap only names that already exist in xochitl in tilde-ampersand hash tokens (see KNOWN_XOCHITL_HASHES
+;   in tools/build-qmd.js); an unknown hash makes qmldiff abort on the device. New names stay plain.
+; - One member per line in object scope; no hex/exponent number literals in bindings.
+; - The engine line below is replaced by the region between the ENGINE markers of src/dictionary-engine.js.
+AFFECT [[/qml/device/view/documentview/PdfTextSelectionHandler.qml]]
+TRAVERSE ?#[[selectionMenu]]
+LOCATE AFTER ALL
+INSERT {
+    ~&ArkControls&~.~&ContextualMenu&~.~&Button&~ {
+        ~&id&~: glyphDictionary
+        ~&focusPolicy&~: ~&Qt&~.~&NoFocus&~
+        ~&type&~: ~&selectionMenu&~.~&type&~
+        ~&iconSource&~: ~&"qrc:/ark/icons/lens&~
+        ~&text&~: "Dictionary"
+        property string rmdRoot: "file:///home/root/.local/share/remarkable-dictionary/"
+        property var rmdEngine: null
+        property int rmdSeq: 0
+        property var rmdPending: null
+        property Timer rmdTimer: Timer {
+            interval: 4000
+            repeat: false
+            onTriggered: {
+                glyphDictionary.rmdTimeout();
+            }
+        }
+        // file:// reader. Missing files give status 0 and empty text; when QML_XHR_ALLOW_FILE_READ is
+        // not set the request never completes and rmdTimer reports the problem.
+        function rmdReadText(url, done) {
+            var called = false;
+            function reply(value) {
+                if (!called) {
+                    called = true;
+                    done(value);
+                }
+            }
+            try {
+                var xhr = new XMLHttpRequest();
+                xhr.onreadystatechange = function () {
+                    if (xhr.readyState === 4) {
+                        var ok = xhr.status === 0 || (xhr.status >= 200 && xhr.status < 300);
+                        var body = ok ? xhr.responseText : null;
+                        reply((typeof body === "string" && body.length > 0) ? body : null);
+                    }
+                };
+                xhr.open("GET", url);
+                xhr.send();
+            } catch (e) {
+                reply(null);
+            }
+        }
+        @@ENGINE@@
+        function rmdTimeout() {
+            var btn = glyphDictionary;
+            var pending = btn.rmdPending;
+            btn.rmdPending = null;
+            btn.rmdSeq = btn.rmdSeq + 1;
+            if (btn.rmdEngine !== null) {
+                btn.rmdEngine.reset();
+            }
+            ~&console&~.log("[DICTIONARY] timeout");
+            if (pending !== null) {
+                pending.finish({ status: "error", text: "Dictionary files could not be read. Make sure xochitl runs with QML_XHR_ALLOW_FILE_READ=1 (see README).", key: "" });
+            }
+        }
+        ~&onClicked&~: {
+            var nb = ~&notificationBar&~;
+            var mt = ~&messageTimer&~;
+            var btn = glyphDictionary;
+            var timer = btn.rmdTimer;
+            var started = Date.now();
+            ~&root&~.~&_menuReady&~ = false;
+            btn.rmdSeq = btn.rmdSeq + 1;
+            var seq = btn.rmdSeq;
+            // finish() closes the selection and shows the result; it never touches btn because
+            // closing the selection may destroy the menu.
+            var pending = {
+                done: false,
+                finish: function (result) {
+                    if (pending.done) {
+                        return;
+                    }
+                    pending.done = true;
+                    ~&root&~.~&close&~();
+                    if (result.status === "not_found") {
+                        nb.~&showWithoutTimeout&~ = false;
+                        nb.~&notification&~ = { ~&message&~: result.text };
+                        mt.~&restart&~();
+                        return;
+                    }
+                    nb.~&notification&~ = {
+                        ~&message&~: result.text,
+                        ~&action&~: "Close",
+                        onClicked: function () {
+                            mt.~&stop&~();
+                            nb.~&showWithoutTimeout&~ = false;
+                        }
+                    };
+                    nb.~&showWithoutTimeout&~ = true;
+                    mt.~&stop&~();
+                }
+            };
+            btn.rmdPending = pending;
+            timer.restart();
+            try {
+                if (btn.rmdEngine === null) {
+                    btn.rmdEngine = btn.rmdCreateDictionary({
+                        root: btn.rmdRoot,
+                        readText: function (url, done) {
+                            btn.rmdReadText(url, done);
+                        },
+                        latestOnly: true,
+                        log: function (msg) {
+                            ~&console&~.log("[DICTIONARY] " + msg);
+                        }
+                    });
+                }
+                btn.rmdEngine.lookup(~&selectedText&~, function (result) {
+                    if (typeof btn.rmdSeq === "number" && btn.rmdSeq !== seq) {
+                        return;
+                    }
+                    try {
+                        timer.stop();
+                        btn.rmdPending = null;
+                    } catch (e) {
+                    }
+                    ~&console&~.log("[DICTIONARY] " + result.status + " key=" + result.key + " " + (Date.now() - started) + "ms");
+                    pending.finish(result);
+                });
+            } catch (e) {
+                try {
+                    timer.stop();
+                    btn.rmdPending = null;
+                } catch (e2) {
+                }
+                ~&console&~.log("[DICTIONARY] lookup failed: " + e);
+                pending.finish({ status: "error", text: "Dictionary lookup failed.", key: "" });
+            }
+        }
+    }
+}
+END TRAVERSE
+END AFFECT

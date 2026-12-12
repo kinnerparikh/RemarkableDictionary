@@ -1,0 +1,79 @@
+# Supplementary word forms applied by tools/build-dictionary.js.
+#
+#   form<TAB>lemma<TAB>pos    adds form as an extra lookup key for the lemma
+#   -form<TAB>lemma<TAB>pos   removes a word form listed by the source
+#
+# pos is n, v, a or r. Rows cover irregular inflections that Open English WordNet
+# does not list and that the runtime suffix rules cannot derive. A row whose lemma
+# is missing or whose form is already listed has no effect.
+
+# Irregular and classical plurals
+algae	alga	n
+bacteria	bacterium	n
+businesspeople	businessperson	n
+cognoscenti	cognoscente	n
+compendia	compendium	n
+courts-martial	court-martial	n
+dice	die	n
+laypeople	layperson	n
+meninges	meninx	n
+passersby	passerby	n
+people	person	n
+sanatoria	sanatorium	n
+schoolchildren	schoolchild	n
+spokespeople	spokesperson	n
+viscera	viscus	n
+
+# Irregular verbs
+babysat	babysit	v
+bereft	bereave	v
+breastfed	breastfeed	v
+handwritten	handwrite	v
+handwrote	handwrite	v
+misspoke	misspeak	v
+misspoken	misspeak	v
+overate	overeat	v
+overeaten	overeat	v
+overfed	overfeed	v
+regrew	regrow	v
+regrown	regrow	v
+resold	resell	v
+shorn	shear	v
+stricken	strike	v
+
+# Irregular comparatives and superlatives
+elder	old	a
+eldest	old	a
+farther	far	a
+farthest	far	a
+farthest	far	r
+further	far	a
+furthest	far	a
+furthest	far	r
+least	little	a
+least	little	r
+less	little	a
+less	little	r
+more	many	a
+more	much	a
+more	much	r
+most	many	a
+most	much	a
+most	much	r
+worse	badly	r
+worse	ill	a
+worse	ill	r
+worst	badly	r
+worst	ill	a
+worst	ill	r
+
+# Adverb comparatives (WordNet has no adverb suffix rules)
+earlier	early	r
+earliest	early	r
+oftener	often	r
+oftenest	often	r
+sooner	soon	r
+soonest	soon	r
+
+# Spurious source forms (singing is sing, not singe)
+-singing	singe	v

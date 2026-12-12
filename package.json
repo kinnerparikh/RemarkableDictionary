@@ -1,0 +1,14 @@
+{
+  "name": "remarkable-dictionary",
+  "private": true,
+  "description": "Offline English dictionary extension for reMarkable (xovi / qt-resource-rebuilder)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build:dictionary": "node tools/build-dictionary.js",
+    "build:qmd": "node tools/build-qmd.js",
+    "test": "node --test tests/"
+  }
+}

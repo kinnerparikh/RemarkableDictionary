@@ -1,0 +1,3 @@
+dictionary/** -text
+*.qmd text eol=lf
+*.qmd.in text eol=lf

@@ -1,0 +1,194 @@
+{
+  "description": "Shared normalization/hash vectors. normalizeKey + FNV-1a-32 over UTF-16 code units; chunk = hash & (chunkCount-1).",
+  "vectors": [
+    {
+      "input": "Cat",
+      "key": "cat",
+      "hash": 108289031,
+      "chunk1024": 7,
+      "file1024": "chunks/007.txt"
+    },
+    {
+      "input": "  “Hello,”  ",
+      "key": "hello",
+      "hash": 1335831723,
+      "chunk1024": 171,
+      "file1024": "chunks/0ab.txt"
+    },
+    {
+      "input": "don’t",
+      "key": "don't",
+      "hash": 1773164909,
+      "chunk1024": 365,
+      "file1024": "chunks/16d.txt"
+    },
+    {
+      "input": "éclair",
+      "key": "éclair",
+      "hash": 1143806661,
+      "chunk1024": 709,
+      "file1024": "chunks/2c5.txt"
+    },
+    {
+      "input": "dic­tionary",
+      "key": "dictionary",
+      "hash": 3082454325,
+      "chunk1024": 309,
+      "file1024": "chunks/135.txt"
+    },
+    {
+      "input": "ice cream",
+      "key": "ice cream",
+      "hash": 1867717406,
+      "chunk1024": 798,
+      "file1024": "chunks/31e.txt"
+    },
+    {
+      "input": "...wait!",
+      "key": "wait",
+      "hash": 2301512864,
+      "chunk1024": 160,
+      "file1024": "chunks/0a0.txt"
+    },
+    {
+      "input": "(Polish)",
+      "key": "polish",
+      "hash": 3180870988,
+      "chunk1024": 332,
+      "file1024": "chunks/14c.txt"
+    },
+    {
+      "input": "'tis",
+      "key": "tis",
+      "hash": 3121277431,
+      "chunk1024": 503,
+      "file1024": "chunks/1f7.txt"
+    },
+    {
+      "input": "co‑operate",
+      "key": "co-operate",
+      "hash": 1131673430,
+      "chunk1024": 854,
+      "file1024": "chunks/356.txt"
+    },
+    {
+      "input": "naïve",
+      "key": "naïve",
+      "hash": 921279308,
+      "chunk1024": 844,
+      "file1024": "chunks/34c.txt"
+    },
+    {
+      "input": "",
+      "key": "",
+      "hash": 2166136261,
+      "chunk1024": 453,
+      "file1024": "chunks/1c5.txt"
+    },
+    {
+      "input": "   ",
+      "key": "",
+      "hash": 2166136261,
+      "chunk1024": 453,
+      "file1024": "chunks/1c5.txt"
+    },
+    {
+      "input": "Straße",
+      "key": "straße",
+      "hash": 3227776835,
+      "chunk1024": 835,
+      "file1024": "chunks/343.txt"
+    },
+    {
+      "input": "😀word",
+      "key": "😀word",
+      "hash": 548677560,
+      "chunk1024": 952,
+      "file1024": "chunks/3b8.txt"
+    },
+    {
+      "input": "ice\n  cream",
+      "key": "ice cream",
+      "hash": 1867717406,
+      "chunk1024": 798,
+      "file1024": "chunks/31e.txt"
+    },
+    {
+      "input": "«merci»",
+      "key": "merci",
+      "hash": 2508233431,
+      "chunk1024": 727,
+      "file1024": "chunks/2d7.txt"
+    },
+    {
+      "input": "--hello--",
+      "key": "hello",
+      "hash": 1335831723,
+      "chunk1024": 171,
+      "file1024": "chunks/0ab.txt"
+    },
+    {
+      "input": "rock 'n' roll",
+      "key": "rock 'n' roll",
+      "hash": 4090486885,
+      "chunk1024": 101,
+      "file1024": "chunks/065.txt"
+    },
+    {
+      "input": "[[x]]",
+      "key": "x",
+      "hash": 4245442695,
+      "chunk1024": 135,
+      "file1024": "chunks/087.txt"
+    },
+    {
+      "input": "U.S.",
+      "key": "u.s",
+      "hash": 1161215435,
+      "chunk1024": 459,
+      "file1024": "chunks/1cb.txt"
+    },
+    {
+      "input": "St. Louis",
+      "key": "st. louis",
+      "hash": 2635011248,
+      "chunk1024": 176,
+      "file1024": "chunks/0b0.txt"
+    },
+    {
+      "input": "café.",
+      "key": "café",
+      "hash": 856211068,
+      "chunk1024": 636,
+      "file1024": "chunks/27c.txt"
+    },
+    {
+      "input": "word…",
+      "key": "word",
+      "hash": 1788406269,
+      "chunk1024": 509,
+      "file1024": "chunks/1fd.txt"
+    },
+    {
+      "input": "​zero‍width﻿",
+      "key": "zerowidth",
+      "hash": 2641280021,
+      "chunk1024": 21,
+      "file1024": "chunks/015.txt"
+    },
+    {
+      "input": "Hello World",
+      "key": "hello world",
+      "hash": 3582672807,
+      "chunk1024": 935,
+      "file1024": "chunks/3a7.txt"
+    },
+    {
+      "input": "ΣΟΣ",
+      "key": "σος",
+      "hash": 2092223279,
+      "chunk1024": 815,
+      "file1024": "chunks/32f.txt"
+    }
+  ]
+}

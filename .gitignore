@@ -1,0 +1,3 @@
+# Downloaded dictionary sources (re-fetched by tools/build-dictionary.js)
+.cache/
+node_modules/
