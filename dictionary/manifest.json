@@ -1,0 +1,20 @@
+{
+  "format": "rmdict",
+  "version": 1,
+  "chunkCount": 1024,
+  "hash": "fnv1a32-utf16",
+  "normalization": 1,
+  "keyCount": 156254,
+  "groupCount": 166381,
+  "totalBytes": 20417203,
+  "maxChunkBytes": 26828,
+  "source": {
+    "name": "Open English WordNet",
+    "edition": "2026+",
+    "url": "https://en-word.net/static/english-wordnet-2026-plus.xml.gz",
+    "sha256": "4a99c0f69d8eba54c1515fca45efcc6ef23feb8aaea832215edb1964b0d3ac72",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "generator": "tools/build-dictionary.js"
+}
